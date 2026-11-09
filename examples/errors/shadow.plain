@@ -1,0 +1,10 @@
+program shadow
+
+# A reader should never have to ask "which x?".  Plain makes the question
+# impossible by refusing to reuse a name in the same function.
+
+function main() gives nothing, writes screen:
+    let x be 1
+    let x be 2
+    show x
+end

@@ -1,0 +1,12 @@
+program truthiness
+
+# In most languages an empty list is "falsey" and `if items` means
+# "if items is not empty".  That is a guess about what you meant.
+# Plain does not guess.
+
+function main() gives nothing, writes screen:
+    let items be [1, 2, 3]
+    if items then:
+        show "yes"
+    end
+end

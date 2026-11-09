@@ -1,0 +1,8 @@
+program precedence
+
+# Plain refuses to guess what you meant by `2 + 3 * 4`.
+# Run this and read the error.
+
+function main() gives nothing, writes screen:
+    show 2 + 3 * 4
+end

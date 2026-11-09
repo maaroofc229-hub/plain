@@ -1,0 +1,31 @@
+program primes
+
+# `is_prime` promises a bool and always gives one: the last line of the
+# function is a `give`, so there is no path that quietly falls off the end.
+# Every name is created by `let` before it is used, and never reused.
+
+function is_prime(n: number) gives bool:
+    if n is less than 2 then:
+        give false
+    end
+    let d be 2
+    while d * d is at most n:
+        if remainder(value is n, divisor is d) is 0 then:
+            give false
+        end
+        d becomes d + 1
+    end
+    give true
+end
+
+function main() gives nothing, writes screen:
+    let found be 0
+    let candidate be 2
+    while found is less than 10:
+        if is_prime(n is candidate) then:
+            show as_text(value is candidate)
+            found becomes found + 1
+        end
+        candidate becomes candidate + 1
+    end
+end

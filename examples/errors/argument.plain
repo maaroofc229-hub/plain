@@ -1,0 +1,12 @@
+program argument
+
+# Every argument is named at the call site, so a wrong name is caught before
+# the program runs instead of being silently passed to the wrong parameter.
+
+function double(n: number) gives number:
+    give n * 2
+end
+
+function main() gives nothing, writes screen:
+    show as_text(value is double(amount is 5))
+end

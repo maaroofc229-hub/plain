@@ -1,0 +1,16 @@
+program hello
+
+# A Plain program reads as a sequence of sentences.
+# Nothing here is implicit: every argument is named, the effects are
+# declared, and the only way out of a function is `give`.
+
+function greet(name: text) gives text:
+    give join(a is "Hello, ", b is name)
+end
+
+function main() gives nothing, reads screen, writes screen:
+    let who be ask(prompt is "What is your name? ")
+    show greet(name is who)
+    show "This program can only read and write the screen,"
+    show "and it says so in the line above `function main`."
+end

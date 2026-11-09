@@ -1,0 +1,32 @@
+program lists
+
+# `let result: list of number be []` is how you say what an empty list holds.
+# Plain will not guess, so when a type cannot be worked out from the value,
+# you write it down.  That is the whole rule: nothing is inferred silently.
+
+function doubled(numbers: list of number) gives list of number:
+    let result: list of number be []
+    for each n in numbers:
+        result becomes push(items is result, value is n * 2)
+    end
+    give result
+end
+
+function sum(numbers: list of number) gives number:
+    let total be 0
+    for each n in numbers:
+        total becomes total + n
+    end
+    give total
+end
+
+function main() gives nothing, writes screen:
+    let numbers be [3, 1, 4, 1, 5]
+    show doubled(numbers is numbers)
+    show as_text(value is sum(numbers is numbers))
+    show as_text(value is first(items is numbers))
+    show as_text(value is item(items is numbers, position is 3))
+    show as_text(value is length(items is rest(items is numbers)))
+    show as_text(value is absolute(value is -7))
+    show as_text(value is round(value is 2.6))
+end

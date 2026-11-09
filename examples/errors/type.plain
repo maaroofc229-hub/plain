@@ -1,0 +1,12 @@
+program type
+
+# A name keeps its type for its whole life, and a call has to match the
+# signature exactly.  Nothing is converted behind your back.
+
+function double(n: number) gives number:
+    give n * 2
+end
+
+function main() gives nothing, writes screen:
+    show as_text(value is double(n is "five"))
+end

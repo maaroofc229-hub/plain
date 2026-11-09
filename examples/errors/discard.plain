@@ -1,0 +1,12 @@
+program discard
+
+# This works out a number and then drops it on the floor.
+# If that is what you meant, you have to write `ignore` and say so.
+
+function double(n: number) gives number:
+    give n * 2
+end
+
+function main() gives nothing, writes screen:
+    double(n is 5)
+end

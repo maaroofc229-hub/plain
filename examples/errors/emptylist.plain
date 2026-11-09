@@ -1,0 +1,9 @@
+program emptylist
+
+# An empty list has no kind of thing yet, and Plain will not guess one.
+# Build it with `push`, whose first item settles the question.
+
+function main() gives nothing, writes screen:
+    let items be []
+    show length(items is items)
+end

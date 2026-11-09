@@ -1,0 +1,26 @@
+program grades
+
+# A list holds one kind of thing, and `for each` says what it is walking over.
+# `total becomes total + score` is the only way a value ever changes, and the
+# word `becomes` is on the line where it happens.
+
+function average(scores: list of number) gives number:
+    let total be 0
+    for each score in scores:
+        total becomes total + score
+    end
+    give total / length(items is scores)
+end
+
+function greet_each(names: list of text) gives nothing, writes screen:
+    for each name in names:
+        show join(a is "Hello, ", b is name)
+    end
+end
+
+function main() gives nothing, writes screen:
+    let scores be [88, 92, 79, 95]
+    show join(a is "Average score: ",
+              b is as_text(value is average(scores is scores)))
+    greet_each(names is ["Ada", "Grace", "Alan"])
+end

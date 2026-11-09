@@ -1,0 +1,9 @@
+program divide
+
+# This one passes every check and fails while running.
+# Nothing undefined happens: it stops and tells you exactly where.
+
+function main() gives nothing, writes screen:
+    let n be 0
+    show as_text(value is 10 / n)
+end

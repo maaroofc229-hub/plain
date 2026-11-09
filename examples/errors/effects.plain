@@ -1,0 +1,13 @@
+program effects
+
+# `shout` writes to the screen but does not admit it in its signature.
+# The checker refuses the program rather than let the promise be a lie.
+
+function shout(message: text) gives text:
+    show message
+    give message
+end
+
+function main() gives nothing, writes screen:
+    show shout(message is "hello")
+end

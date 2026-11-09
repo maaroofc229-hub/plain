@@ -1,0 +1,29 @@
+program fizzbuzz
+
+# There is no operator precedence in Plain.  `remainder(...) is 0` cannot be
+# misread, and `i + 1` cannot mean anything other than i plus one.
+# Every `if` is closed by `end`, so you can always see where a block stops.
+
+function word_for(n: number) gives text:
+    if remainder(value is n, divisor is 15) is 0 then:
+        give "FizzBuzz"
+    otherwise:
+        if remainder(value is n, divisor is 3) is 0 then:
+            give "Fizz"
+        otherwise:
+            if remainder(value is n, divisor is 5) is 0 then:
+                give "Buzz"
+            otherwise:
+                give as_text(value is n)
+            end
+        end
+    end
+end
+
+function main() gives nothing, writes screen:
+    let i be 1
+    while i is at most 15:
+        show word_for(n is i)
+        i becomes i + 1
+    end
+end

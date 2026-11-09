@@ -1,0 +1,25 @@
+program math
+
+# Arithmetic works, strictly left to right.  Mixing + or - with * or /
+# without parentheses is refused, so there is nothing to misread.
+#
+# But numbers here are decimals, and a decimal cannot hold every value
+# exactly.  This is the one leak Plain cannot close, and it shows.
+
+function main() gives nothing, writes screen:
+    show as_text(value is 2 + (3 * 4))
+    show as_text(value is 2 + 3 - 4)
+    show as_text(value is 10 / 4)
+    show as_text(value is 10 / 3)
+    show as_text(value is absolute(value is -7))
+    show as_text(value is round(value is 2.6))
+    show as_text(value is remainder(value is 7, divisor is 3))
+
+    # The honest part.  Read the next two lines and then run them.
+    show as_text(value is 0.1 + 0.2)
+    show 0.1 + 0.2 is 0.3
+
+    # A number written without a dot is a whole number and stays exact,
+    # however long it is.  This one survives the round trip untouched.
+    show as_text(value is 9007199254740993)
+end

@@ -1,0 +1,29 @@
+program guess
+
+# The signature on `main` lists both effects.  If this program tried to write
+# a file, call the clock, or use randomness, it would have to say so there
+# first, and the checker would refuse to run it otherwise.
+
+function main() gives nothing, reads screen, writes screen:
+    let secret be 7
+    let attempts be 0
+    let guess be -1
+
+    show "I am thinking of a number between 1 and 10."
+
+    while guess is not secret:
+        let answer be ask(prompt is "Your guess? ")
+        guess becomes as_number(value is answer)
+        attempts becomes attempts + 1
+        if guess is less than secret then:
+            show "Too low."
+        otherwise:
+            if guess is greater than secret then:
+                show "Too high."
+            end
+        end
+    end
+
+    show join(a is "Correct in ",
+              b is join(a is as_text(value is attempts), b is " tries."))
+end

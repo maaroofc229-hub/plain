@@ -1,0 +1,14 @@
+program missing_give
+
+# `sign` promises a text.  There is a path through it that gives nothing at
+# all.  Rather than invent a default, Plain refuses the program.
+
+function sign(n: number) gives text:
+    if n is less than 0 then:
+        give "negative"
+    end
+end
+
+function main() gives nothing, writes screen:
+    show sign(n is 5)
+end
